@@ -154,9 +154,6 @@ The temporary firewall rule was removed after testing to restore the previous fi
 - Evaluated access permissions on shared resources.
 - Removed the temporary firewall rule after testing.
 
-## Project Report
-
-The complete technical report will be provided as a separate PDF document.
 
 ## Scope and Disclaimer
 

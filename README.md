@@ -1,13 +1,25 @@
 # Windows Network Security Assessment
 
-## Project Overview
-This project presents a practical security assessment of a Windows system within a controlled virtual lab environment using Kali Linux.
+<p align="center">
+  <strong>Windows Security | SMB Assessment | Network Analysis | Security Hardening</strong>
+</p>
 
-The assessment focuses on network exposure, SMB configuration, Windows Firewall rules, shared resources, access permissions, and security hardening.
+<p align="center">
+  A Practical Defensive Security Assessment in an Isolated Virtual Lab
+</p>
+
+---
+
+## Project Overview
+
+This project presents a practical security assessment of a Windows system within a controlled virtual lab environment using Kali Linux, Nmap, and Windows PowerShell.
+
+The assessment focuses on network exposure, SMB configuration, Windows Firewall rules, shared resources, access permissions, service analysis, and security hardening.
 
 ## Objectives
+
 - Identify active network services and exposed ports.
-- Analyze SMB protocol configuration and security settings.
+- Analyze SMB protocol versions and security settings.
 - Review shared folders and access permissions.
 - Examine Windows Firewall rules and network profiles.
 - Identify listening ports and their associated processes.
@@ -25,65 +37,146 @@ The assessment focuses on network exposure, SMB configuration, Windows Firewall 
 | Scanning Tool | Nmap |
 | Administration | Windows PowerShell |
 
-## Methodology
+## Methodology and Practical Implementation
 
-### 1. Network Configuration
-Identified the network configuration and IP addresses of both lab machines.
+### 01. Windows Network Configuration
 
-### 2. Network Discovery and Port Scanning
-Performed network scanning to identify accessible services and examine port states.
+The Windows network configuration was examined using `ipconfig` to identify the system's IPv4 address, subnet mask, and default gateway.
 
-### 3. SMB Security Assessment
-Reviewed SMB protocol versions, security settings, and message signing configuration.
+![Windows Network Configuration](images/1Windows%20Network%20Configuration.jpg)
 
-### 4. Shared Resources and Permissions
-Examined SMB shares, share permissions, and NTFS access control permissions.
+### 02. Kali Linux Network Configuration
 
-### 5. Windows Firewall Analysis
-Reviewed inbound firewall rules and network profiles.
+The Kali Linux network interface was inspected using `ip a` to verify network connectivity and identify its assigned IP address.
 
-### 6. Service and Process Analysis
-Inspected running Windows services, listening TCP ports, and associated processes.
+![Kali Linux Network Configuration](images/2Kali%20Linux%20Network%20Configuration.jpg)
 
-### 7. Security Hardening
-Applied SMB message-signing requirements as a security hardening measure.
+### 03. Initial Nmap Scan
 
-### 8. Verification
-Performed follow-up checks to verify the updated SMB security configuration.
+An initial Nmap scan was performed against the Windows host to identify accessible ports, filtered ports, and running services.
+
+![Initial Nmap Scan](images/3Initial%20Nmap%20Scan.png)
+
+### 04. SMB Protocol Configuration
+
+The Windows SMB server configuration was examined using PowerShell to identify enabled SMB versions and review the initial message-signing requirements.
+
+![SMB Protocol Configuration](images/4SMB%20Protocol%20Configuration.png)
+
+### 05. Shared Folders Enumeration
+
+The available SMB shared resources were enumerated using `Get-SmbShare` to identify administrative and default shares.
+
+![Shared Folders Enumeration](images/5Shared%20Folders%20Enumeration.png)
+
+### 06. SMB Share Access Permissions
+
+The access permissions associated with the C$ administrative share were examined to identify authorized accounts and their access rights.
+
+![SMB Share Access Permissions](images/6SMB%20Share%20Access%20Permissions.png)
+
+### 07. NTFS File System Permissions
+
+The NTFS access control permissions were inspected using `icacls` to review security permissions assigned to directories and user groups.
+
+![NTFS File System Permissions](images/7NTFS%20File%20System%20Permissions.png)
+
+### 08. Network Service Scanning
+
+Network services and port states were examined using Nmap to identify exposed, filtered, and accessible services on the Windows host.
+
+![Network Service Scanning](images/8Network%20Service%20Scanning.png)
+
+### 09. HTTP Service Investigation
+
+The Windows HTTP service state was examined using `netsh http show servicestate` to identify registered HTTP URL groups and associated processes.
+
+![HTTP Service Investigation](images/9HTTP%20Service%20Investigation.png)
+
+### 10. Detailed SMB Share Permissions
+
+Additional SMB share permissions were inspected for administrative shares to review authorized accounts and their assigned access rights.
+
+![Detailed SMB Share Permissions](images/10Detailed%20SMB%20Share%20Permissions.png)
+
+### 11. Listening Port and Process Identification
+
+Listening TCP connections were examined using PowerShell. Associated process IDs and process names were identified to understand which processes were using specific ports.
+
+![Listening Port Process Identification](images/11Listening%20Port%20Process%20Identification.png)
+
+### 12. SMB Security Configuration Verification
+
+The SMB server configuration was checked again after applying the security hardening settings.
+
+The results confirmed that SMB1 remained disabled, SMB2 remained enabled, and SMB message signing was required.
+
+![SMB Security Configuration Verification](images/12SMB%20Security%20Configuration%20Verification.png)
+
+### 13. Temporary Firewall Rule Creation
+
+A temporary inbound firewall rule was created for controlled SMB connectivity testing within the private lab environment.
+
+![Temporary Firewall Rule Creation](images/13Temporary%20Firewall%20Rule%20Creation.png)
+
+### 14. Kali Linux SMB Security Verification
+
+A follow-up Nmap scan was performed from Kali Linux to verify SMB availability and inspect the SMB2 security mode.
+
+The scan confirmed that SMB message signing was enabled and required.
+
+![Kali Linux SMB Security Verification](images/14Kali%20Linux%20SMB%20Security%20Verification.png)
+
+### 15. Firewall Rule Removal and Cleanup
+
+The temporary firewall rule was removed after testing to restore the previous firewall configuration and complete the lab cleanup.
+
+![Firewall Rule Removal and Cleanup](images/15Firewall%20Rule%20Removal%20and%20Cleanup.png)
+
+---
 
 ## Key Findings
+
 - SMB1 was disabled.
 - SMB2 was enabled.
 - SMB message signing was initially not required.
 - SMB message signing was subsequently configured as required.
 - Administrative and system-related shares were identified.
-- Windows Firewall rules and listening services were examined.
-- Final Nmap verification confirmed that SMB message signing was enabled and required.
+- Share-level and NTFS permissions were examined.
+- Windows Firewall rules and listening services were analyzed.
+- Follow-up Nmap testing confirmed that SMB message signing was enabled and required.
 
 ## Security Improvements
-- Enforced SMB message signing.
+
+- Enforced SMB message-signing requirements.
 - Maintained SMB1 disabled.
 - Reviewed network exposure and firewall configurations.
 - Evaluated access permissions on shared resources.
-
-## Evidence
-Screenshots documenting each assessment stage are available in the `evidence/` directory.
+- Removed the temporary firewall rule after testing.
 
 ## Project Report
-The complete technical report is available in the `report/` directory.
+
+The complete technical report will be provided as a separate PDF document.
 
 ## Scope and Disclaimer
+
 This project was conducted in an authorized, isolated virtual lab environment for educational and defensive security assessment purposes.
 
 No unauthorized systems were targeted.
 
-## Tools
+## Tools and Technologies
+
 - Kali Linux
 - Nmap
 - Windows PowerShell
+- SMB Protocol
+- Windows Firewall
 - Oracle VirtualBox
 
 ---
 
-**Project Category:** Network Security / Windows Security Assessment  
-**Focus:** SMB Security, Network Analysis, Firewall Assessment, Security Hardening
+<p align="center">
+  <strong>Project Category:</strong> Network Security / Windows Security Assessment
+  <br>
+  <strong>Technical Focus:</strong> SMB Security, Network Analysis, Firewall Assessment, Access Control, and Security Hardening
+</p>

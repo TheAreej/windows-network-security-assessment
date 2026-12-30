@@ -37,6 +37,8 @@ The assessment focuses on network exposure, SMB configuration, Windows Firewall 
 | Scanning Tool | Nmap |
 | Administration | Windows PowerShell |
 
+---
+
 ## Methodology and Practical Implementation
 
 ### 01. Windows Network Configuration
@@ -129,7 +131,7 @@ The scan confirmed that SMB message signing was enabled and required.
 
 ### 15. Firewall Rule Removal and Cleanup
 
-The temporary firewall rule was removed after testing to restore the previous firewall configuration and complete the lab cleanup.
+The temporary firewall rule was removed after testing to avoid leaving an unnecessary inbound firewall exception.
 
 ![Firewall Rule Removal and Cleanup](images/15Firewall%20Rule%20Removal%20and%20Cleanup.png)
 
@@ -146,6 +148,58 @@ The temporary firewall rule was removed after testing to restore the previous fi
 - Windows Firewall rules and listening services were analyzed.
 - Follow-up Nmap testing confirmed that SMB message signing was enabled and required.
 
+## Security Risk Analysis
+
+### 1. SMB Message Signing Not Required
+
+Initially, SMB message signing was not required.
+
+**Security Risk:** This configuration could increase exposure to man-in-the-middle attacks and certain SMB relay scenarios under susceptible network conditions.
+
+**Mitigation:** Enforced SMB message signing to help protect message integrity and reduce the risk of unauthorized message modification.
+
+### 2. Legacy SMB Protocol
+
+SMB1 was already disabled during the initial assessment.
+
+**Security Risk:** Legacy SMB1 uses outdated security mechanisms and may expose systems to known vulnerabilities.
+
+**Mitigation:** Maintained SMB1 disabled throughout the assessment.
+
+### 3. Shared Resource Access
+
+Administrative shares such as C$, ADMIN$, and IPC$ were identified.
+
+**Security Risk:** Inappropriate permissions or compromised administrative credentials could expose sensitive resources.
+
+**Mitigation:** Reviewed share-level and NTFS permissions to assess access control configuration.
+
+### 4. Network Exposure
+
+Network services, listening ports, and Windows Firewall rules were examined.
+
+**Security Risk:** Unnecessary exposed services and overly permissive firewall rules may increase the system's attack surface.
+
+**Mitigation:** Reviewed network exposure and removed the temporary firewall exception after testing.
+
+## Before vs After Security Assessment
+
+| Security Configuration | Before | After |
+|---|---|---|
+| SMB1 Protocol | Disabled | Disabled |
+| SMB2 Protocol | Enabled | Enabled |
+| SMB Message Signing Required | False | True |
+| SMB Security Hardening | Not Applied | Applied |
+| Temporary Firewall Rule | Not Created | Created for testing, then removed |
+| SMB Share Permissions | Not Reviewed | Reviewed |
+| NTFS Permissions | Not Reviewed | Reviewed |
+
+### Assessment Outcome
+
+The assessment successfully improved the SMB security configuration by enforcing message signing while maintaining SMB1 disabled.
+
+Independent verification using Nmap confirmed that SMB message signing was enabled and required.
+
 ## Security Improvements
 
 - Enforced SMB message-signing requirements.
@@ -153,7 +207,6 @@ The temporary firewall rule was removed after testing to restore the previous fi
 - Reviewed network exposure and firewall configurations.
 - Evaluated access permissions on shared resources.
 - Removed the temporary firewall rule after testing.
-
 
 ## Scope and Disclaimer
 
